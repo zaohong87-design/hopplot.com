@@ -1,4 +1,4 @@
-const STASH="hopplot-shanhe-web-v3-1";
+const STASH="hopplot-shanhe-web-v3-2";
 const CORE=["./","./app.js","./assets/noto-font-license.txt","./assets/seal.svg","./assets/shanhe-serif-bold.woff2","./assets/shanhe-serif-regular.woff2","./assets/web-icon-180.png","./assets/web-icon-192.png","./assets/web-icon-512.png","./atlas.js","./catalog.js","./combat.js","./economy-view.js","./economy.css","./economy.js","./encounters.js","./engine.js","./index.html","./install-web.js","./landscapes.js","./lexicon.js","./manifest.webmanifest","./navigation.js","./pool-art.js","./scene-expansion.js","./style.css","./unit-art.js","./word-shape.js","./word-workshop.js","./words.css","./world-catalog.js","./world-stories-extra.js"];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
