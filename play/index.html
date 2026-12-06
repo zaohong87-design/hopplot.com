@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173f39"><meta name="description" content="字落山河，步入画中。走入126幅山河与人间风景，组字成词，带着字词同伴探索故事、相逢、机关与战斗。">
+<title>字海逃亡 · 山河行</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./assets/web-icon-180.png">
+<meta name="apple-mobile-web-app-title" content="山河行">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="./assets/seal.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./economy.css"><link rel="stylesheet" href="./words.css">
+</head>
+<body>
+<header class="site-header">
+ <a class="brand" href="./" aria-label="字海逃亡山河行首页"><span class="brand-seal">逃</span><span><strong>字海逃亡</strong><small>山 河 行</small></span></a>
+ <nav class="main-nav" aria-label="主要功能"><button class="nav-item active" data-action="atlas"><span data-icon="mountain"></span>山河漫游</button><button class="nav-item" data-action="summon"><span data-icon="spark"></span>字灵召唤</button><button class="nav-item" data-action="shop"><span data-icon="store"></span>行旅书肆</button><button class="nav-item" data-action="compose"><span data-icon="scroll"></span>组字成词</button><button class="nav-item" data-action="collection"><span data-icon="book"></span>字词图鉴</button></nav>
+ <div class="wallet" aria-label="旅途资源"><button data-action="shop" aria-label="荣耀余额"><span class="coin">荣</span><b id="glory-balance">0</b></button><button data-action="summon" aria-label="繁荣余额"><span class="prosperity">繁</span><b id="prosperity-balance">0</b></button></div>
+ <button class="icon-button settings-button" data-action="settings" aria-label="设置与存档" title="设置与存档"><span data-icon="settings"></span></button>
+</header>
+<main id="game-shell" class="game-shell">
+ <canvas id="world" tabindex="0" role="application" aria-label="山河地图。点击地面行走，点击敌字攻击，点击地标交互。也可使用WASD或方向键行走，空格攻击，E交互。"></canvas>
+ <div class="scene-vignette" aria-hidden="true"></div>
+ <section class="scene-heading" aria-label="当前景观"><div class="eyebrow"><span class="green-dot"></span><span id="scene-chapter">山河第一卷</span><i></i><span id="mode-label">自由漫游</span></div><h1 id="scene-name">青岚渡</h1><p id="scene-subtitle">一苇渡江，字落成行。</p><button class="text-button" data-action="atlas">展开山河图 <span>↗</span></button></section>
+ <section class="quest-card" aria-label="本卷行记"><div class="quest-head"><span data-icon="scroll"></span><b id="quest-title">寻一段山河旧事</b><button class="icon-button small" data-action="journal" aria-label="打开行旅手记">↗</button></div><p id="quest-copy">拜访渡口，寻找散落的墨卷。</p><div id="quest-progress" class="quest-progress"></div><button id="quest-navigate" class="text-button" data-action="next-goal">循迹前往 <span>→</span></button><button id="encounter-navigate" class="encounter-nav" data-action="encounter" hidden><span>途中相逢</span><b id="encounter-title"></b><i>↗</i></button></section>
+ <aside class="map-corner"><div class="mini-map-wrap"><canvas id="minimap" width="188" height="126" role="img" aria-label="当前地图总览，金点为你的位置"></canvas><span id="map-coordinates">青岚渡 · 西岸</span></div><div class="map-controls"><button class="icon-button" data-action="zoom-out" aria-label="缩小地图" title="缩小">−</button><button class="icon-button" data-action="center" aria-label="视野回到角色" title="回到角色"><span data-icon="focus"></span></button><button class="icon-button" data-action="zoom-in" aria-label="放大地图" title="放大">＋</button><button class="icon-button" data-action="pause" aria-label="暂停旅途" title="暂停旅途"><span data-icon="pause" id="pause-icon"></span></button></div></aside>
+ <div id="target-chip" class="target-chip" hidden><span id="target-glyph"></span><div><b id="target-name"></b><small id="target-hp"></small></div><i>目标</i></div>
+ <div id="location-toast" class="location-toast" aria-hidden="true"></div>
+ <div id="scene-loading" class="scene-loading"><div class="ink-spinner">山</div><span>山河入卷……</span></div>
+ <div id="pause-banner" class="pause-banner" hidden><span data-icon="pause"></span><b>旅途已暂停</b><button data-action="pause">继续行走</button></div>
+ <section class="traveler-panel" aria-label="行者与护卫"><div class="traveler-main"><button class="hero-portrait" data-action="hero" aria-label="更换行走字词"><span id="hero-glyph">逃</span><i>换字</i></button><div class="hero-vitals"><div class="hero-name-row"><b id="hero-name">逃 · 行路人</b><span id="hero-rank">精</span></div><div class="vital-track health"><i id="health-fill"></i><span id="health-text">80 / 80</span></div><div class="vital-track energy"><i id="energy-fill"></i><span id="energy-text">灵力 100</span></div></div></div><button id="combat-summary" class="combat-summary" data-action="range" aria-label="查看字兵攻击范围">近身 · 1目标 · 稳步 ⌖</button><div class="companion-line"><span>同行</span><div id="companion-slots" class="companion-slots"></div><button id="order-button" class="small-text-button" data-action="order">跟随</button></div></section>
+ <section class="action-dock" aria-label="行动"><button id="attack-button" class="action-button primary-action" data-action="attack"><span data-icon="sword"></span><span>挥墨<small>空格</small></span></button><button id="skill-button" class="action-button" data-action="skill"><span data-icon="wind"></span><span>墨浪<small id="skill-cost">25 灵力</small></span><i id="skill-cooldown" hidden></i></button><button class="action-button" data-action="interact"><span data-icon="hand"></span><span>问字<small>E / 交互</small></span></button><button id="medicine-button" class="action-button" data-action="medicine"><span data-icon="bottle"></span><span>青囊<small id="medicine-count">0 份</small></span></button></section>
+ <div class="world-hint" id="world-hint"><span class="click-dot"></span>点击地面，缓步行走<span class="hint-divider">·</span>拖动观景<span class="hint-divider">·</span>点击敌字，自动接近攻击</div>
+ <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
+</main>
+<nav class="mobile-nav" aria-label="移动端主要功能"><button data-action="atlas"><span data-icon="mountain"></span><span>山河</span></button><button data-action="summon"><span data-icon="spark"></span><span>召唤</span></button><button data-action="shop"><span data-icon="store"></span><span>书肆</span></button><button data-action="collection"><span data-icon="book"></span><span>字词</span></button><button data-action="settings"><span data-icon="settings"></span><span>行囊</span></button></nav>
+<div id="modal-layer" class="modal-layer" hidden><section class="main-modal" id="main-modal" role="dialog" aria-modal="true" aria-label="山河行面板" tabindex="-1"><div id="modal-content"></div></section></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<input type="file" id="import-file" accept="application/json,.json" hidden>
+<script type="module" src="./app.js"></script>
+<script src="./install-web.js" defer></script>
+</body></html>
