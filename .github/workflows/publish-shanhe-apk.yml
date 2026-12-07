@@ -21,7 +21,7 @@ jobs:
           tag=shanhe-v3
           file=shan-he-xing-v3.apk
           expected=03ea1eeec2fb78c518cb60c39d96def33bbf7dcbb13b487effd2d6526ba27542
-          gh api "repos/${GH_REPO}/contents/${file}?ref=${APK_COMMIT}" -H 'Accept: application/vnd.github.raw+json' > "$file"
+          curl --fail --silent --show-error --location --retry 2 "https://raw.githubusercontent.com/${GH_REPO}/${APK_COMMIT}/${file}" -o "$file"
           printf '%s  %s\n' "$expected" "$file" | sha256sum -c -
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release download "$tag" -p "$file" -O verified.apk
