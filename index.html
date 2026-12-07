@@ -29,10 +29,13 @@
 section.chapter{margin-top:clamp(52px,8vw,96px)}.section-head{max-width:690px;margin-bottom:23px}.section-head h2{font:700 clamp(1.9rem,4vw,3.35rem)/1.17 var(--serif);margin:0 0 11px}.section-head p:last-child{margin:0;color:var(--textsub)}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{margin:0;background:#1a2720;border:1px solid var(--edge);border-radius:12px;overflow:hidden;min-width:0}.gallery figure:first-child{grid-column:1/-1}.gallery a{display:block}.gallery img{width:100%;aspect-ratio:8/5;object-fit:cover;background:#273a30}.gallery figure:first-child img{aspect-ratio:8/5;object-fit:cover;object-position:center}.gallery a:hover img{filter:brightness(1.08)}figcaption{display:flex;gap:13px;align-items:baseline;padding:12px 16px;color:var(--textsub);font-size:.85rem;flex-wrap:wrap}figcaption strong{color:var(--paper)}
 .guide{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:start;background:#17231e;border:1px solid var(--edge);border-radius:16px;padding:clamp(20px,4vw,44px)}.guide h2{font:700 clamp(1.65rem,4vw,2.7rem)/1.22 var(--serif);margin:0 0 12px}.guide p,.guide li{color:var(--textsub);font-size:.93rem}.guide ol{margin:0;padding-left:1.35em}.guide li+li{margin-top:.5em}.guide h3{font-size:1rem;margin:0 0 .55em}.guide .side{padding-left:24px;border-left:1px solid var(--edge)}.checks{font-size:.8rem;color:var(--textsub);margin-top:17px}.checks summary{cursor:pointer}.checks code{font-size:.76rem;overflow-wrap:anywhere;display:block;padding-top:7px;color:#e6d2a5}.foot{min-height:100px;display:flex;align-items:center;justify-content:space-between;color:var(--textsub);font-size:.8rem;margin-top:26px;gap:8px}
 @media(max-width:720px){.wrap{width:calc(100% - 28px)}.nav{gap:10px}.bar{min-height:62px}.hero{min-height:530px}.hero-photo{object-position:55% 35%}.hero:after{background:linear-gradient(0deg,#15221dfa 2%,#15221ddc 44%,#15221d22 95%)}.hero-inner{padding:28px 22px 45px}.brand b{display:none}.hero-cap{right:12px;bottom:10px}.highlights{grid-template-columns:1fr}.highlight{padding:15px 19px}.highlight .index{margin-bottom:4px}.gallery{grid-template-columns:1fr}.gallery figure:first-child{grid-column:auto}.gallery figure:first-child img{aspect-ratio:8/5}.guide{grid-template-columns:1fr}.guide .side{border-left:0;border-top:1px solid var(--edge);padding:17px 0 0}.foot{min-height:72px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.guestbook{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,42px);align-items:start}
+.guestbook ul{list-style:none;margin:0;padding:0}.guestbook li{border-top:1px solid var(--edge);padding:12px 0}.guestbook li p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}.guestbook li strong{color:var(--warm);overflow-wrap:anywhere}
+@media(max-width:660px){.guestbook{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="bar wrap"><a class="brand" href="#top">Hopplot <b>山河游戏志</b></a><nav class="nav" aria-label="页面导航"><a href="#screens">游戏截图</a><a href="#guide">安装与说明</a></nav></header>
+<header class="bar wrap"><a class="brand" href="#top">Hopplot <b>山河游戏志</b></a><nav class="nav" aria-label="页面导航"><a href="#screens">游戏截图</a><a href="#guide">安装与说明</a><a href="#comments">玩家留言</a></nav></header>
 <main id="top" class="wrap">
 <section class="hero" aria-labelledby="game-title">
 <img class="hero-photo" src="./img/river.webp" alt="" width="1440" height="900" fetchpriority="high">
@@ -61,6 +64,13 @@ section.chapter{margin-top:clamp(52px,8vw,96px)}.section-head{max-width:690px;ma
     <div><h3>不下载安装包，可以直接玩吗？</h3><p>可以，从<a href="./play/">在线玩</a>入口打开网页版。首次需要联网加载；浏览器缓存保留时，之后也可离线玩。</p></div>
   </div>
 </section>
+<section id="comments" class="chapter" aria-labelledby="comments-title">
+  <header class="section-head"><p class="eyebrow">Player guestbook</p><h2 id="comments-title">玩家留言</h2><p>旅途中有什么发现、建议，或是遇到了问题？欢迎留下几句。</p></header>
+  <div class="side guestbook">
+    <div><a class="cta" href="https://github.com/zaohong87-design/hopplot.com/issues/1">前往 GitHub 留言 <span aria-hidden="true">↗</span></a><p class="micro">留言公开可见，发言需要 GitHub 登录；请勿填写个人信息。</p></div>
+    <div><p id="guestbook-status" role="status">也可以前往 GitHub 查看全部留言。</p><ul id="guestbook-list" aria-label="玩家留言预览" hidden></ul></div>
+  </div>
+</section>
 </main><footer class="foot wrap"><span>Hopplot · 字海逃亡 · 山河行</span><a href="#top">返回顶部 ↑</a></footer>
 <script>
 (async () => {
@@ -80,6 +90,39 @@ section.chapter{margin-top:clamp(52px,8vw,96px)}.section-head{max-width:690px;ma
     display.hidden = false;
   } catch {
     // A temporary statistics outage never blocks either download button.
+  }
+})();
+</script>
+<script>
+(async () => {
+  const status = document.getElementById('guestbook-status');
+  const list = document.getElementById('guestbook-list');
+  try {
+    const response = await fetch('https://api.github.com/repos/zaohong87-design/hopplot.com/issues/1/comments?per_page=5', {
+      credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(5000)
+    });
+    if (!response.ok) return;
+    const messages = await response.json();
+    if (!Array.isArray(messages)) return;
+    for (const entry of messages.slice(0, 5)) {
+      if (typeof entry?.body !== 'string' || !entry.body.trim()) continue;
+      const row = document.createElement('li');
+      const author = document.createElement('strong');
+      const body = document.createElement('p');
+      const excerpt = entry.body.trim();
+      author.textContent = typeof entry.user?.login === 'string' ? entry.user.login : '玩家';
+      body.textContent = excerpt.length > 280 ? excerpt.slice(0, 280) + '…' : excerpt;
+      row.append(author, body);
+      list.append(row);
+    }
+    if (list.children.length) {
+      status.textContent = '留言预览 · 完整内容请在 GitHub 查看';
+      list.hidden = false;
+    } else {
+      status.textContent = '还没有留言，来写第一条吧。';
+    }
+  } catch {
+    // The GitHub link remains available if the preview request fails.
   }
 })();
 </script>
